@@ -1,7 +1,7 @@
 services:
   orbiscast:
     # Alpha builds are published to the fork's GitHub Container Registry.
-    image: ghcr.io/tw1zt3d2four7/orbiscast:alpha
+    image: ghcr.io/tw1zt3d2four7/orbiscast:latest
     container_name: orbiscast
     restart: unless-stopped
     # The WebUI and API listen here. Change the host side if 3000 is taken.
