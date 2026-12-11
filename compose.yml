@@ -1,0 +1,16 @@
+services:
+  orbiscast:
+    # Alpha builds are published to the fork's GitHub Container Registry.
+    image: ghcr.io/tw1zt3d2four7/orbiscast:alpha
+    container_name: orbiscast
+    restart: unless-stopped
+    # The WebUI and API listen here. Change the host side if 3000 is taken.
+    ports:
+      - "3000:3000"
+    # Data is stored in /app/data inside the container.
+    volumes:
+      - ./data:/app/data
+    # No env_file is required. Configure everything in the WebUI at http://localhost:3000.
+    # Existing installs can place their old .env at ./data/.env for a one-time import.
+    # environment:
+    #   - PORT=3000
