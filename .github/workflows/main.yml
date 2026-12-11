@@ -1,16 +1,17 @@
-name: OrbisCast Main
+name: OrbisCast CI and Docker Publish
 
 on:
   push:
     branches:
       - main
+      - dev
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: orbiscast-main
+  group: orbiscast-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -20,7 +21,7 @@ jobs:
     timeout-minutes: 40
 
     steps:
-      - name: Check out main
+      - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up Node.js
@@ -85,9 +86,9 @@ jobs:
           exit 1
 
   publish:
-    name: Build and Publish Latest Docker Image
+    name: Build and Publish Docker Image
     needs: test
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -96,7 +97,7 @@ jobs:
       packages: write
 
     steps:
-      - name: Check out main
+      - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up QEMU
@@ -119,6 +120,6 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/tw1zt3d2four7/orbiscast:latest
+          tags: ghcr.io/tw1zt3d2four7/orbiscast:${{ github.ref_name == 'main' && 'latest' || 'dev' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
