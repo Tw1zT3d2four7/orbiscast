@@ -105,7 +105,7 @@ Use OrbisCast only with content you are authorized to access. You are responsibl
 1. Clone the repository and enter the project directory:
 
    \`\`\`bash
-   git clone https://github.com/zbejas/orbiscast.git
+   git clone https://github.com/Tw1zT3d2four7/orbiscast.git
    cd orbiscast
    \`\`\`
 
@@ -132,7 +132,7 @@ Docker Compose maps port \`3000\` and persists application data in \`./data\`, m
 Manual installation is intended for development or users who prefer to manage the Node.js runtime themselves.
 
 \`\`\`bash
-git clone https://github.com/zbejas/orbiscast.git
+git clone https://github.com/Tw1zT3d2four7/orbiscast.git
 cd orbiscast
 npm ci
 npm run build
