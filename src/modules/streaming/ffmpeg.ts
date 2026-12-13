@@ -87,7 +87,7 @@ export function profileInputOptions(
     const decodeResilience = ['-max_error_rate', '1'];
     const discardCorrupt = ['-fflags', '+discardcorrupt'];
 
-    if (source === 'platform') {
+    if (source === 'platform' || profile === 'platform-live') {
         // YouTube/Twitch live HLS/DASH segments need modest read-ahead to absorb
         // CDN jitter. Avoid nobuffer/low_delay here: those flags can turn small
         // delivery gaps into visible freezes on high-motion gaming streams.
