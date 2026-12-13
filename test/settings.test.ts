@@ -110,6 +110,13 @@ describe('settings service', () => {
         expect(settings.getPublic().stream.ffmpegPlatformProfile).toBe('platform-live');
     });
 
+    it('accepts and persists the Recommended Profile for IPTV', () => {
+        settings.update({ stream: { ffmpegProfile: 'platform-live' } });
+        expect(settings.getPublic().stream.ffmpegProfile).toBe('platform-live');
+        const reloaded = new SettingsService(connection.db, loadOrCreateKeys(dir));
+        expect(reloaded.getPublic().stream.ffmpegProfile).toBe('platform-live');
+    });
+
     it('migrates the retired Segmentarr profile name without losing saved settings', () => {
         connection.sqlite.prepare('update settings set value = ? where key = ?').run(
             JSON.stringify({ ffmpegProfile: 'segmentarr', ffmpegMediaProfile: 'segmentarr' }),
