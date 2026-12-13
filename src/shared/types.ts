@@ -282,7 +282,7 @@ export interface SettingsDto {
         announcementChannelId: string;
         /** Master switch for provider-side subtitle burn-in and dashboard track controls. */
         subtitlePlaybackEnabled: boolean;
-        ffmpegProfile: 'default' | 'smooth' | 'low-latency' | 'quality' | 'iptv-resilience';
+        ffmpegProfile: 'default' | 'smooth' | 'low-latency' | 'quality' | 'iptv-resilience' | 'platform-live';
         ffmpegPlatformProfile: 'platform-live';
         ffmpegMediaProfile: 'default' | 'smooth' | 'low-latency' | 'quality';
     };
