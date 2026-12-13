@@ -56,6 +56,7 @@ describe('Platform Streams live FFmpeg profile', () => {
     it('preserves explicit IPTV profiles for IPTV playback', () => {
         expect(resolveFfmpegProfile('iptv', 'iptv-resilience', 'default')).toBe('iptv-resilience');
         expect(resolveFfmpegProfile('iptv', undefined, 'smooth')).toBe('smooth');
+        expect(resolveFfmpegProfile('iptv', 'platform-live', 'default')).toBe('platform-live');
     });
     it('uses jitter-tolerant input buffering and reconnects for YouTube/Twitch HTTP streams', () => {
         const options = profileInputOptions('platform-live', 'platform', 'https://cdn.example/live.m3u8');
@@ -66,6 +67,17 @@ describe('Platform Streams live FFmpeg profile', () => {
         expect(options).toContain('-rw_timeout');
         expect(options).toContain('30000000');
         expect(options).toContain('-reconnect');
+        expect(options).toContain('-reconnect_on_network_error');
+        expect(options).toContain('-reconnect_on_http_error');
+        expect(options).not.toContain('+nobuffer+discardcorrupt');
+        expect(options).not.toContain('low_delay');
+    });
+
+    it('also applies Platform Live read-ahead and recovery when selected for IPTV', () => {
+        const options = profileInputOptions('platform-live', 'iptv', 'https://iptv.example/live.m3u8');
+        expect(options).toContain('+genpts+discardcorrupt');
+        expect(options).toContain('-probesize');
+        expect(options).toContain('3000000');
         expect(options).toContain('-reconnect_on_network_error');
         expect(options).toContain('-reconnect_on_http_error');
         expect(options).not.toContain('+nobuffer+discardcorrupt');
