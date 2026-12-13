@@ -679,7 +679,7 @@ export default function SettingsPage() {
                         <Section
                             id="ffmpeg"
                             title="FFmpeg"
-                            description="IPTV and on-demand have separate selections. YouTube and Twitch always use the recommended Platform Live profile."
+                            description="IPTV and on-demand have separate selections. YouTube and Twitch always use the recommended Platform Live profile; you can also select it for IPTV testing."
                         >
                             <div className="space-y-4">
                                 <Field label="IPTV playback profile" htmlFor="ffmpeg-profile" hint={form.ffmpegProfile === 'default'
@@ -690,13 +690,16 @@ export default function SettingsPage() {
                                                 ? 'For stable live sources where response time matters. Uses minimal input buffering and the fastest encoder; may stutter on jittery feeds.'
                                                 : form.ffmpegProfile === 'quality'
                                                     ? 'Uses a slower H.264 encoder preset for better image quality when the server has CPU headroom.'
-                                                    : 'For difficult IPTV sources: deeper stream probing, timestamp repair, corrupt-packet handling, longer timeouts, and HTTP reconnects.'}>
+                                                    : form.ffmpegProfile === 'platform-live'
+                                                        ? 'Recommended profile — HLS/DASH read-ahead, CDN-jitter-tolerant buffering, network recovery, and responsive H.264 encoding. Available here to test with IPTV.'
+                                                        : 'For difficult IPTV sources: deeper stream probing, timestamp repair, corrupt-packet handling, longer timeouts, and HTTP reconnects.'}>
                                     <Select id="ffmpeg-profile" value={form.ffmpegProfile} onChange={(event) => updateField('ffmpegProfile', event.target.value as SettingsForm['ffmpegProfile'])}>
                                         <option value="default">Default</option>
                                         <option value="smooth">Smooth Playback</option>
                                         <option value="low-latency">Low Latency</option>
                                         <option value="quality">Quality</option>
                                         <option value="iptv-resilience">IPTV Resilience</option>
+                                        <option value="platform-live">Recommended Profile</option>
                                     </Select>
                                 </Field>
                                 <div className="border-t border-border/50 pt-4">
@@ -705,7 +708,7 @@ export default function SettingsPage() {
                                 </div>
                                 <div className="flex flex-col gap-2 rounded-2xl border border-live/25 bg-live/5 p-4 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <h4 className="text-sm font-semibold text-text">Platform Live</h4>
+                                        <h4 className="text-sm font-semibold text-text">Recommended Profile (Platform Live)</h4>
                                         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-text-muted">Recommended profile — applied automatically to YouTube and Twitch. Tuned for HLS/DASH read-ahead, CDN jitter recovery, and responsive H.264 encoding. No manual selection is needed.</p>
                                     </div>
                                     <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-live/30 bg-live/10 px-3 py-1.5 text-xs font-semibold text-live sm:self-center">
