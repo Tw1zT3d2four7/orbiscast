@@ -19,7 +19,7 @@ const systemTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 
 const ffmpegProfileSchema = z.preprocess(
     value => value === 'segmentarr' ? 'iptv-resilience' : value === 'custom' ? 'default' : value,
-    z.enum(['default', 'smooth', 'low-latency', 'quality', 'iptv-resilience'])
+    z.enum(['default', 'smooth', 'low-latency', 'quality', 'iptv-resilience', 'platform-live'])
 );
 
 const platformFfmpegProfileSchema = z.preprocess(() => 'platform-live', z.literal('platform-live'));
